@@ -1,0 +1,49 @@
+.modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(15, 15, 15, 0.65); backdrop-filter: blur(6px);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999; animation: fadeIn 0.2s ease-in-out;
+  }
+  .note-form-modal {
+    width: 600px; max-width: 95%; background: white;
+    border-radius: 16px; padding: 30px; position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: scaleIn 0.2s ease-in-out;
+    display: flex; flex-direction: column; gap: 15px;
+  }
+  .note-form-modal h2 { font-size: 20px; font-weight: 800; color: #4e73df; }
+  .close-btn {
+    position: absolute; top: 12px; right: 12px;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: none; background: #f3f4f6; font-size: 16px;
+    cursor: pointer; display: flex; justify-content: center; align-items: center;
+    transition: all 0.2s ease;
+  }
+  .close-btn:hover { background: #e5e7eb; transform: rotate(90deg); }
+  textarea {
+    width: 100%; padding: 11px 14px; border: 1.5px solid #e5e7eb;
+    border-radius: 10px; font-size: 14px; font-family: 'Poppins', sans-serif;
+    resize: vertical; outline: none; transition: border-color 0.2s;
+  }
+  textarea:focus { border-color: #4e73df; box-shadow: 0 0 0 3px rgba(78,115,223,0.12); }
+  select {
+    width: 100%; padding: 11px 14px; border: 1.5px solid #e5e7eb;
+    border-radius: 10px; font-size: 14px; font-family: 'Poppins', sans-serif;
+    outline: none; cursor: pointer;
+  }
+  select:focus { border-color: #4e73df; }
+  .editor-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 5px; }
+  .editor-btn {
+    padding: 9px 20px; border-radius: 10px; border: none;
+    font-weight: 600; font-size: 14px; cursor: pointer;
+    font-family: 'Poppins', sans-serif; transition: all 0.2s ease;
+  }
+  .editor-btn.save {
+    background: linear-gradient(135deg, #4e73df, #2e59d9);
+    color: white; box-shadow: 0 6px 15px rgba(78,115,223,0.3);
+  }
+  .editor-btn.save:hover { transform: translateY(-2px); }
+  .editor-btn.cancel { background: #f3f4f6; color: #333; }
+  .editor-btn.cancel:hover { background: #e5e7eb; }
+  @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
