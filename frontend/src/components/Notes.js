@@ -33,7 +33,7 @@ function Notes() {
   useEffect(() => {
     fetchNotes();
   }, [fetchNotes,location.state,navigate,showToast]);
-  // ✏️ ouvrir formulaire pour modifier
+  //  ouvrir formulaire pour modifier
   const handleEdit=(note)=>{
     setNoteToEdit(note);
     setShowForm(true);
@@ -74,7 +74,8 @@ function Notes() {
           <option value="Haute">🔴 Haute</option>
         </select>
         <button className="btn-new-note"onClick={() => {setNoteToEdit(null);setShowForm(true);}}>
-          Nouvelle note➕
+          Nouvelle note
+          ➕
         </button>
       </div>
     </div>

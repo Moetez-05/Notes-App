@@ -62,7 +62,7 @@ http://localhost:8000
 
 ---
 
-# 3️⃣ Frontend (React)
+# 3️ Frontend (React)
 
 
 cd frontend
