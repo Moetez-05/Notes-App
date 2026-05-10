@@ -48,8 +48,7 @@ function NoteForm({ noteToEdit, onSave, onCancel }) {
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label>Titre *</label>
-            <input type="text"name="title"placeholder="Titre (max 100 caractères)" value={form.title} onChange={handleChange}maxLength={100}required
-            />
+            <input type="text"name="title"placeholder="Titre (max 100 caractères)" value={form.title} onChange={handleChange}maxLength={100}required/>
           </div>
           <div className="form-group">
             <label>Contenu</label>

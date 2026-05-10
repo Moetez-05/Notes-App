@@ -3,23 +3,17 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 function Login() {
-  const navigate = useNavigate();
-  const [form, setForm] = useState({ email: "", password: "" });
-  const [error, setError] = useState("");
-  const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+  const navigate=useNavigate();
+  const [form, setForm]=useState({ email: "", password: "" });
+  const [error, setError]=useState("");
+  const handleChange=(e)=> {
+    setForm({...form,[e.target.name]:e.target.value,});
   };
   const login = async (e) => {
     e.preventDefault();
     setError("");
     try {
-      const { data } = await axios.post(
-        "http://localhost:8000/api/login",
-        form
-      );
+      const {data}=await axios.post("http://localhost:8000/api/login", form);
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
       navigate("/notes");

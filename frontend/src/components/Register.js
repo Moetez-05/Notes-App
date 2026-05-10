@@ -18,7 +18,7 @@ function Register() {
     e.preventDefault();
     setError("");
     try {
-      const { data }=await axios.post("http://localhost:8000/api/register", form);
+      const {data}=await axios.post("http://localhost:8000/api/register", form);
       localStorage.setItem("token", data.token);
       showToast("Inscription réussie ! Bienvenue ", "success");
     } catch (err) {

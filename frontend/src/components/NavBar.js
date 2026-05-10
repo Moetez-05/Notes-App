@@ -14,7 +14,7 @@ function NavBar() {
     }, 3000);
   };
 
-  const handleLogout = async () => {
+  const deconnexion = async () => {
     try {
       await axios.post("http://localhost:8000/api/logout",{},{headers: {Authorization: `Bearer ${localStorage.getItem("token")}`},});
       localStorage.removeItem("token");
@@ -36,7 +36,7 @@ function NavBar() {
         </div>
         <div className="navbar-right">
           <span>👤 {user?.name}</span>
-          <button id="logout-btn" onClick={handleLogout}>
+          <button id="logout-btn" onClick={deconnexion}>
             Déconnexion
           </button>
         </div>

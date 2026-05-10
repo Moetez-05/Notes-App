@@ -23,7 +23,6 @@ class AuthController extends Controller
         ]);
 
         $token = $user->createToken('token')->plainTextToken;
-
         return response()->json([
             'message' => 'User created',
             'token' => $token,

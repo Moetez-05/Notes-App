@@ -95,7 +95,7 @@ Le projet contient un fichier `.env.example` qui permet de configurer l’enviro
 
 ---
 
-## 🛠️ Outils utilisés
+##  Outils utilisés
 
 - Laravel 10+
 - React.js

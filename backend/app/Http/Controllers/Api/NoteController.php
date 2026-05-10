@@ -22,7 +22,6 @@ class NoteController extends Controller
             ->latest()//trie par date
             ->get();//yraja3 koll
     }
-
     public function store(Request $request)
     {
         $request->validate([
@@ -50,14 +49,11 @@ class NoteController extends Controller
     public function destroy(Request $request, $id)
     {
         $note = Note::findOrFail($id);
-
         if ($note->user_id != $request->user()->id) {//lezm ykoun id t3 user t3 note houwa bidou id t3 user connecte
             return response()->json(['message' => 'Unauthorized'], 403);
         }
-
         $note->delete();
         return response()->json(['message' => 'Deleted']);
-
     }
     
 }

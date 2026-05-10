@@ -23,7 +23,7 @@ function Notes() {
   const fetchNotes = useCallback(async () => {
     const headers = {Authorization: `Bearer ${localStorage.getItem("token")}`};
     try {
-      const { data } = await axios.get(API, { headers });
+      const {data}=await axios.get(API, { headers });
       setNotes(data);
     } catch {
       showToast("Erreur lors du chargement des notes.", "error");
@@ -33,19 +33,18 @@ function Notes() {
   useEffect(() => {
     fetchNotes();
   }, [fetchNotes,location.state,navigate,showToast]);
-  //  ouvrir formulaire pour modifier
+  // ouvrir formulaire pour modifier
   const handleEdit=(note)=>{
     setNoteToEdit(note);
     setShowForm(true);
   };
-  const handleSave=(action)=>{
+  const Save=(action)=>{
     setShowForm(false);
     setNoteToEdit(null);
     fetchNotes()
-
     showToast(`Note ${action} avec succès !`, "success");
   };
-  const handleDelete = async (note) => {
+  const Delete = async (note) => {
     const headers = {Authorization: `Bearer ${localStorage.getItem("token")}`};
     try {
       await axios.delete(`${API}/${note.id}`, { headers });
@@ -74,13 +73,13 @@ function Notes() {
           <option value="Haute">🔴 Haute</option>
         </select>
         <button className="btn-new-note"onClick={() => {setNoteToEdit(null);setShowForm(true);}}>
-          Nouvelle note
-          ➕
+          Nouvelle note <br></br>
+                    ➕
         </button>
       </div>
     </div>
-      <NoteList notes={filteredNotes} onEdit={handleEdit} onDelete={handleDelete}/>
-      {showForm && (<NoteForm noteToEdit={noteToEdit}  onSave={handleSave}onCancel={() => {setShowForm(false); setNoteToEdit(null);}}/>)}
+      <NoteList notes={filteredNotes} onEdit={handleEdit} onDelete={Delete}/>
+      {showForm && (<NoteForm noteToEdit={noteToEdit}  onSave={Save}onCancel={() => {setShowForm(false); setNoteToEdit(null);}}/>)}
       {toast && (<div className={`toast ${toast.type}`}>{toast.message}
     </div>
       )}
@@ -88,5 +87,4 @@ function Notes() {
     </div>
   );
 }
-
 export default Notes;
