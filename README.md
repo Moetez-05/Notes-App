@@ -1,5 +1,5 @@
 # NotesApp
-## 📖 Description
+##  Description
 Notes App est une application web de gestion de notes permettant aux utilisateurs de :
 - créer des notes
 - modifier des notes
@@ -51,9 +51,9 @@ DB_PORT=3306
 DB_DATABASE=webProject
 DB_USERNAME=root
 DB_PASSWORD=your_password
-### ▶ Lancer les migrations :
+###  Lancer les migrations :
 php artisan migrate
-### ▶ Lancer le serveur :
+###  Lancer le serveur :
 php artisan serve
 Backend tourne sur :
 
